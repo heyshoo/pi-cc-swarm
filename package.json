@@ -1,0 +1,48 @@
+{
+  "name": "pi-cc-swarm",
+  "version": "0.1.0",
+  "description": "Claude Code orchestrates a swarm of pi workers over `pi --mode rpc`: spawn, message, steer, and track long-running pi agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "madscientist111",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "claude-code",
+    "claude-code-plugin",
+    "mcp",
+    "swarm",
+    "subagents",
+    "orchestration"
+  ],
+  "pi": {
+    "extensions": ["./pi/index.ts"],
+    "skills": ["./skills"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madscientist111/pi-cc-swarm.git"
+  },
+  "homepage": "https://github.com/madscientist111/pi-cc-swarm#readme",
+  "bugs": {
+    "url": "https://github.com/madscientist111/pi-cc-swarm/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "server",
+    "pi",
+    "hooks",
+    "skills",
+    "commands",
+    ".claude-plugin",
+    ".mcp.json",
+    "README.md"
+  ]
+}
