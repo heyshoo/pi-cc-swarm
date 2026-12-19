@@ -49,7 +49,7 @@ mkdir -p ~/.claude/skills && cp -R /path/to/pi-cc-swarm/skills/pi-cc-swarm ~/.cl
 The bridge passes the worker extension to each worker with `--extension`, so this step is optional. Install it if you want `notify_parent` in your own pi sessions or want to pin the extension version:
 
 ```bash
-pi install npm:pi-cc-swarm
+pi install npm:@devanshoo/pi-cc-swarm
 ```
 
 The package carries the `pi-package` keyword and a `pi` manifest, so it is discoverable in the pi package gallery at https://pi.dev/packages.

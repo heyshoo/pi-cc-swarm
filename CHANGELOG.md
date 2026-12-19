@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Moved the npm package to the scoped name `@devanshoo/pi-cc-swarm`.
+- The old unscoped `pi-cc-swarm` package is deprecated in favor of the scoped package.
+- Install with `pi install npm:@devanshoo/pi-cc-swarm`.
+
 ## 0.1.1
 
 - Enriched the pi-cc-swarm skill with recipes: single worker, fan-out, mid-run steer, long-running monitoring, worker questions, resume, and parallel worktrees.

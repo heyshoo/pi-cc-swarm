@@ -1,6 +1,6 @@
 {
   "name": "pi-cc-swarm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Claude Code orchestrates a swarm of pi workers over pi --mode rpc: spawn, message, steer, and track long-running pi agents.",
   "author": {
     "name": "madscientist111"

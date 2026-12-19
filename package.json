@@ -1,6 +1,6 @@
 {
-  "name": "pi-cc-swarm",
-  "version": "0.1.1",
+  "name": "@devanshoo/pi-cc-swarm",
+  "version": "0.1.2",
   "description": "Claude Code orchestrates a swarm of pi workers over `pi --mode rpc`: spawn, message, steer, and track long-running pi agents.",
   "type": "module",
   "license": "MIT",
@@ -17,7 +17,9 @@
     "orchestration"
   ],
   "pi": {
-    "extensions": ["./pi/index.ts"],
+    "extensions": [
+      "./pi/index.ts"
+    ],
     "image": "https://raw.githubusercontent.com/madscientist111/pi-cc-swarm/main/.claude-plugin/icon.png"
   },
   "peerDependencies": {
@@ -46,5 +48,8 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
