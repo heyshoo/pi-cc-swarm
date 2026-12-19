@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><clipPath id="face"><circle cx="256" cy="256" r="166"/></clipPath></defs>
+<rect width="512" height="512" fill="#0E2A30"/>
+<circle cx="256" cy="256" r="200" fill="#E3A82B"/>
+<circle cx="256" cy="256" r="166" fill="#F3EAD7"/>
+<g clip-path="url(#face)"><path d="M 256 292 L 84.0 292.0 A 172 172 0 0 1 116.8 190.9 Z" fill="#DCCDB0"/><path d="M 256 292 L 116.8 190.9 A 172 172 0 0 1 202.8 128.4 Z" fill="#F3EAD7"/><path d="M 256 292 L 202.8 128.4 A 172 172 0 0 1 309.2 128.4 Z" fill="#DCCDB0"/><path d="M 256 292 L 309.2 128.4 A 172 172 0 0 1 395.2 190.9 Z" fill="#F3EAD7"/><path d="M 256 292 L 395.2 190.9 A 172 172 0 0 1 428.0 292.0 Z" fill="#DCCDB0"/></g>
+<circle cx="256" cy="292" r="46" fill="#15191B"/>
+<rect x="236" y="274" width="40" height="8" rx="2" fill="#0E2A30"/>
+<rect x="242" y="274" width="8" height="30" rx="2" fill="#0E2A30"/>
+<rect x="262" y="274" width="8" height="30" rx="2" fill="#0E2A30"/>
+<line x1="256" y1="292" x2="172" y2="152" stroke="#15191B" stroke-width="14" stroke-linecap="round"/>
+<line x1="256" y1="292" x2="330" y2="168" stroke="#E2432A" stroke-width="14" stroke-linecap="round"/>
+</svg>
