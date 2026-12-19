@@ -43,6 +43,7 @@
     "commands",
     ".claude-plugin",
     ".mcp.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ]
 }
