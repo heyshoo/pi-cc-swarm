@@ -1,20 +1,16 @@
 {
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "pi-cc-swarm",
+  "description": "Claude Code orchestrates a swarm of pi workers over pi --mode rpc.",
   "owner": {
     "name": "madscientist111"
-  },
-  "metadata": {
-    "description": "pi-cc-swarm: Claude Code plugin and pi package for orchestrating pi worker swarms."
   },
   "plugins": [
     {
       "name": "pi-cc-swarm",
+      "source": "./",
       "description": "Claude Code orchestrates a swarm of pi workers over pi --mode rpc.",
-      "version": "0.1.0",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/madscientist111/pi-cc-swarm.git"
-      }
+      "version": "0.1.0"
     }
   ]
 }
