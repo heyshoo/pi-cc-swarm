@@ -10,7 +10,7 @@ Claude Code orchestrates a swarm of [pi](https://pi.dev) coding-agent workers ov
 One repo ships both halves:
 
 - **Claude Code plugin** — MCP server (`server/`), skill (`skills/pi-cc-swarm/`), slash command (`commands/swarm.md`), and inbox hooks (`hooks/`).
-- **pi package** — the `notify_parent` worker extension (`pi/index.ts`).
+- **pi package** — the `notify_parent` worker extension (`pi/index.ts`). The pi package ships only the extension; the skill is for orchestrators and stays with the Claude Code plugin.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ One repo ships both halves:
 
 ### Claude Code plugin
 
-From GitHub (after the repo is published):
+From GitHub:
 
 ```bash
 claude plugin marketplace add https://github.com/madscientist111/pi-cc-swarm
@@ -50,6 +50,29 @@ The bridge passes the worker extension to each worker with `--extension`, so thi
 
 ```bash
 pi install npm:pi-cc-swarm
+```
+
+The package carries the `pi-package` keyword and a `pi` manifest, so it is discoverable in the pi package gallery at https://pi.dev/packages.
+
+### Other agents (Codex, OpenCode, Cursor, ...)
+
+Point any MCP client at the server:
+
+```json
+{
+  "mcpServers": {
+    "pi-cc-swarm": {
+      "command": "node",
+      "args": ["/absolute/path/to/pi-cc-swarm/server/index.mjs"]
+    }
+  }
+}
+```
+
+Copy the skill so the agent knows when and how to use the tools:
+
+```bash
+mkdir -p ~/.agents/skills && cp -R /path/to/pi-cc-swarm/skills/pi-cc-swarm ~/.agents/skills/
 ```
 
 ## Tools

@@ -10,7 +10,7 @@
       "name": "pi-cc-swarm",
       "source": "./",
       "description": "Claude Code orchestrates a swarm of pi workers over pi --mode rpc.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
