@@ -48,12 +48,14 @@ export class Manager {
     cwd = process.cwd(),
     stateRoot = STATE_ROOT,
     inboxPath,
+    sessionId = process.env.CLAUDE_CODE_SESSION_ID || null,
     extensionPath = EXTENSION_PATH,
     bin,
   } = {}) {
     this.cwd = cwd;
     this.stateRoot = stateRoot;
-    this.inboxPath = inboxPath || inboxFile(cwd);
+    this.sessionId = sessionId;
+    this.inboxPath = inboxPath || inboxFile(cwd, sessionId);
     this.extensionPath = extensionPath;
     this.bin = bin;
     this.workers = new Map();

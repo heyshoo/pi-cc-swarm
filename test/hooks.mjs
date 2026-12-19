@@ -86,4 +86,44 @@ const idle = await runHook(
 assert(idle.code === 0, "inbox-wake timeout exits 0");
 assert(!fs.existsSync(`${inbox}.wake.pid`), "wake lock released after timeout");
 
+// 5. Session-bound inbox: hooks key the inbox by Claude session_id, so two
+// Claude sessions in the same project never drain each other's messages.
+const home2 = path.join(tmp, "home2");
+const sessInbox = path.join(home2, "inbox", "session-sess-abc.jsonl");
+const otherInbox = path.join(home2, "inbox", "session-sess-other.jsonl");
+fs.mkdirSync(path.dirname(sessInbox), { recursive: true });
+fs.writeFileSync(
+  sessInbox,
+  JSON.stringify({ ts: Date.now(), workerId: "w1", workerName: "w1", kind: "done", text: "for session abc" }) + "\n",
+);
+fs.writeFileSync(
+  otherInbox,
+  JSON.stringify({ ts: Date.now(), workerId: "w2", workerName: "w2", kind: "done", text: "for session other" }) + "\n",
+);
+const sessCtx = await runHook(
+  "inbox-context.mjs",
+  { cwd: project, session_id: "sess-abc" },
+  { PI_CC_SWARM_HOME: home2, PI_CC_SWARM_INBOX_FILE: "" },
+);
+assert(sessCtx.code === 0 && /for session abc/.test(sessCtx.out), "session inbox drained");
+assert(!fs.existsSync(sessInbox), "session inbox file removed");
+assert(fs.existsSync(otherInbox), "other session inbox untouched");
+
+// 6. The Stop watcher also binds to the session inbox.
+const sessWakePromise = runHook(
+  "inbox-wake.mjs",
+  { cwd: project, session_id: "sess-abc", hook_event_name: "Stop" },
+  { PI_CC_SWARM_HOME: home2, PI_CC_SWARM_INBOX_FILE: "", PI_CC_SWARM_WAKE_TIMEOUT_MS: "8000" },
+);
+setTimeout(() => {
+  fs.writeFileSync(
+    sessInbox,
+    JSON.stringify({ ts: Date.now(), workerId: "w1", workerName: "w1", kind: "done", text: "wake session abc" }) + "\n",
+  );
+}, 600);
+const sessWake = await sessWakePromise;
+assert(sessWake.code === 2 && /wake session abc/.test(sessWake.err), "session wake works");
+assert(!fs.existsSync(sessInbox), "session inbox drained by wake");
+assert(fs.existsSync(otherInbox), "other session inbox still untouched");
+
 console.log("\nHOOK TESTS PASSED");

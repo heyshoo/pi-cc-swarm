@@ -27,11 +27,15 @@ export function readStdinJson(timeoutMs = 2000) {
 }
 
 export function resolveInbox(input) {
-  return inboxFile(input?.cwd || process.cwd());
+  const sessionId =
+    input?.session_id || process.env.CLAUDE_CODE_SESSION_ID || null;
+  return inboxFile(input?.cwd || process.cwd(), sessionId);
 }
 
 export function resolveLock(input) {
-  return wakeLockFile(input?.cwd || process.cwd());
+  const sessionId =
+    input?.session_id || process.env.CLAUDE_CODE_SESSION_ID || null;
+  return wakeLockFile(input?.cwd || process.cwd(), sessionId);
 }
 
 /**

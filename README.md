@@ -6,6 +6,7 @@ Claude Code orchestrates a swarm of [pi](https://pi.dev) coding-agent workers ov
 - **Message** them mid-run with `steer`, queue work with `follow_up`, or start a new run with `prompt`.
 - **Track** long-running work from the RPC event stream: current tool and args, elapsed time, streaming text, turns, tokens, cost, queue, compaction, retries, and settled state.
 - **Wake Claude** when a worker finishes, fails, or calls `notify_parent`.
+- **Session-bound** — each Claude Code session has its own inbox (keyed by session id), so workers reply to the session that spawned them, not to another session in the same project.
 
 One repo ships both halves:
 

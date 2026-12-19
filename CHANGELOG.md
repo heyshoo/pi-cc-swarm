@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Worker messages are now bound to the Claude Code session that spawned the worker.
+- The MCP server and hooks key the inbox by `CLAUDE_CODE_SESSION_ID` / hook `session_id` instead of only the project directory. Two Claude sessions in the same project no longer drain each other's worker messages.
+- Falls back to the per-project inbox when no session id is present (other MCP clients).
+
 ## 0.1.2
 
 - Moved the npm package to the scoped name `@devanshoo/pi-cc-swarm`.

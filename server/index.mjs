@@ -14,7 +14,10 @@ import {
 const VERSION = "0.1.0";
 const SERVER_NAME = "pi-cc-swarm";
 
-const manager = new Manager({ cwd: process.cwd() });
+const manager = new Manager({
+  cwd: process.cwd(),
+  sessionId: process.env.CLAUDE_CODE_SESSION_ID || null,
+});
 
 const TOOLS = [
   {
