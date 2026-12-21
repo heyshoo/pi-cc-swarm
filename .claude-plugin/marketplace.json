@@ -3,7 +3,7 @@
   "name": "pi-cc-swarm",
   "description": "Claude Code orchestrates a swarm of pi workers over pi --mode rpc.",
   "owner": {
-    "name": "madscientist111"
+    "name": "heyshoo"
   },
   "plugins": [
     {
