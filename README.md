@@ -26,7 +26,7 @@ One repo ships both halves:
 From GitHub:
 
 ```bash
-claude plugin marketplace add https://github.com/madscientist111/pi-cc-swarm
+claude plugin marketplace add https://github.com/heyshoo/pi-cc-swarm
 claude plugin install pi-cc-swarm@pi-cc-swarm
 ```
 
